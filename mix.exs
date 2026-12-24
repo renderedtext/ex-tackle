@@ -21,7 +21,7 @@ defmodule Tackle.Mixfile do
 
   defp deps do
     [
-      {:amqp, "~> 3.3"},
+      {:amqp, "~> 3.3 or ~> 4.1"},
       {:junit_formatter, "~> 3.3", only: [:test]}
     ]
   end
