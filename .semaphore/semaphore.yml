@@ -43,6 +43,18 @@ blocks:
             - checkout
             - make test MIX_TEST_PARTITION=$SEMAPHORE_JOB_INDEX MIX_TEST_PARTITIONS=$SEMAPHORE_JOB_COUNT
 
+        - name: Testing with amqp 4
+          matrix:
+            - env_var: ELIXIR_VERSION
+              values: ["1.20-otp-28", "1.20-otp-29"]
+            - env_var: SEMAPHORE_JOB_INDEX
+              values: ["1", "2", "3", "4", "5"]
+            - env_var: SEMAPHORE_JOB_COUNT
+              values: ["5"]
+          commands:
+            - checkout
+            - make test UPDATE_AMQP=true MIX_TEST_PARTITION=$SEMAPHORE_JOB_INDEX MIX_TEST_PARTITIONS=$SEMAPHORE_JOB_COUNT
+
 after_pipeline:
   task:
     jobs:
