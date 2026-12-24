@@ -26,6 +26,13 @@ def deps do
 end
 ```
 
+Tackle works with `amqp` 3.3 and with 4.1 or newer. The version to use depends on Erlang/OTP:
+
+- OTP 28 and newer: `amqp` 4.1 or newer. The RabbitMQ client behind 3.x does not compile there.
+- OTP 26 and older: `amqp` 3.3. The latest RabbitMQ client behind 4.x needs OTP 27.
+
+To move an application to the newer version, run `mix deps.update amqp amqp_client rabbit_common`.
+
 Also, add it to the list of your applications:
 
 ``` elixir
